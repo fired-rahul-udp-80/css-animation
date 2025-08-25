@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Box Animation</title>
+    <style>
+        body{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            background:rgb(4, 4, 61);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            min-height:100vh;
+
+        }
+        .box{
+            width:250px;
+            height:400px;
+             
+            box-shadow:0 10px 20px black;
+            position:relative;
+            overflow:hidden;
+        }
+        .box::before{
+            content:"";
+            position:absolute;
+            width:350px;
+            height:500px;
+            background:conic-gradient(transparent,transparent
+            ,transparent,rgb(238, 1, 255));
+            animation:animate1 4s linear infinite;
+            animation-delay:-2s;
+        }
+        .box::after{
+            content:"";
+            position:absolute;
+            width:350px;
+            height:500px;
+            background:conic-gradient(transparent,transparent
+            ,transparent,rgb(1, 170, 255));
+            animation:animate1 4s linear infinite;
+        }
+        @keyframes animate1{
+            0%{
+                transform:rotate(0deg);
+            }
+            100%{
+                transform:rotate(360deg);
+            }
+        }
+        .box2{
+             position:absolute;
+             inset:5px;
+             background:black;
+             z-index:1;
+             color:white;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <div class="box2">
+            hello
+        </div>
+    </div>
+</body>
+</html>

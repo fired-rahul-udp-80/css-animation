@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>text animation</title>
+    <style>
+        body{
+            margin:0;
+            padding:0;
+            background:darkblue;
+
+        }
+        .banner-area h2{
+            position:absolute;
+            top:50%;
+            left:50%;
+            transform:translate(-50%,-50%);
+            color:white;
+            text-align:center;
+            margin:0;
+            padding:0;
+            font-family:calibri;
+            font-size:1.5em;
+            overflow:hidden;
+             /* baloo */
+        }
+        .banner-area h2::before{
+            position:absolute;
+            content:'webdeveloper';
+             
+            overflow:hidden;
+            color:orange;
+            animation:animate1 1s linear infinite;
+            transition:0.9s;
+        }
+         @keyframes animate1{
+            0%{
+                width:0%;
+            }
+            100%{
+                width:100%;
+            }
+         }
+          
+    </style>
+</head>
+<body>
+    <div class="banner-area">
+        <h2>webdeveloper</h2>
+    </div>
+</body>
+</html>
